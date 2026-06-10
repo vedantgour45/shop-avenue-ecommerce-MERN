@@ -58,6 +58,13 @@ const verifyPayment = async (req, res) => {
         ]);
       }
 
+      // ✅ Respond immediately — do NOT wait for email sending
+      res
+        .status(200)
+        .json({ success: true, message: "Payment verified successfully" });
+
+      // Send confirmation email in the background (fire-and-forget)
+      // Any SMTP delay will not affect the user's experience
       if (order && order.user && order.user.email) {
         const message = `
           <!DOCTYPE html>
@@ -168,21 +175,15 @@ const verifyPayment = async (req, res) => {
           </html>
         `;
 
-        // Best-effort: a failed confirmation email must not fail the purchase.
-        try {
-          await sendEmail(
-            order.user.email,
-            "Your Order Confirmation - ShopAvenue",
-            message,
-          );
-        } catch (mailErr) {
-          console.error("Order confirmation email failed:", mailErr.message);
-        }
+        // Fire-and-forget: SMTP delay won't block the response
+        sendEmail(
+          order.user.email,
+          "Your Order Confirmation - ShopAvenue",
+          message,
+        ).catch((mailErr) =>
+          console.error("Order confirmation email failed:", mailErr.message),
+        );
       }
-
-      res
-        .status(200)
-        .json({ success: true, message: "Payment verified successfully" });
     } else {
       res
         .status(400)
