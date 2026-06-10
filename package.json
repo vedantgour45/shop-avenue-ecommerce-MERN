@@ -1,0 +1,20 @@
+{
+  "name": "full-stack",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "install-all": "npm install && npm install --prefix server && npm install --prefix client",
+    "build": "npm run install-all && npm run build --prefix client",
+    "start": "node server/index.js",
+    "dev": "concurrently \"npm run start:server\" \"npm run start:client\"",
+    "start:server": "npm --prefix server run dev",
+    "start:client": "npm --prefix client run dev",
+    "seed": "npm --prefix server run seed"
+  },
+  "author": "Vedant Gour",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
