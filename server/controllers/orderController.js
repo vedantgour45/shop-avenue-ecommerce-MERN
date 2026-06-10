@@ -30,7 +30,10 @@ const placeOrder = async (req, res) => {
 
 const getOrderById = async (req, res) => {
   try {
-    const order = await Order.findById(req.params.id);
+    const order = await Order.findById(req.params.id).populate(
+      "items.productId",
+      "name imageUrl price"
+    );
     if (!order) {
       return res
         .status(404)
@@ -67,7 +70,9 @@ const getAllOrders = async (req, res) => {
 
 const getMyOrders = async (req, res) => {
   try {
-    const orders = await Order.find({ user: req.user._id });
+    const orders = await Order.find({ user: req.user._id })
+      .populate("items.productId", "name imageUrl price")
+      .sort({ createdAt: -1 });
     res.status(200).json({ success: true, orders });
   } catch (error) {
     res.status(500).json({ success: false, message: "Error getting orders" });

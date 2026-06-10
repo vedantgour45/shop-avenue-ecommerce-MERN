@@ -48,7 +48,7 @@ export default function Footer() {
             <div className="space-y-2">
               <div className="flex items-center gap-2.5 text-sm text-(--text-muted)">
                 <Mail className="h-4 w-4 text-(--accent) shrink-0" />
-                <span>hello@shopavenue.com</span>
+                <span>vedantgour45@gmail.com</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm text-(--text-muted)">
                 <Phone className="h-4 w-4 text-(--accent) shrink-0" />
